@@ -12,6 +12,44 @@
 - 不向上游提交 PR（上游不接受 PR）。
 - APK 命名：`baihub-<versionName>-arm64-v8a-<本次改动摘要>-<feature-commit-id>.apk`。
 
+## 2026-11-22 04:17
+
+任务：同步上游新提交，兼容 Baihub 二开，构建 Release arm64-v8a APK 并推送。
+
+上游同步：
+
+- 合并上游提交 `a2479770`：新增打 tag 自动构建发布的工作流。
+- 合并上游提交 `e4646a77`：Markdown 导出写入消息时间。
+- 合并上游提交 `b7cf74dd`：识别被系统停掉的无障碍服务并提示重新开启。
+- 合并上游提交 `48a68f87`：模型名最多显示两行。
+- 合并上游提交 `fbfb9926`：Google 模型列表缺少 `displayName` 时回退到 `modelId`。
+- 合并上游提交 `2d93676e`：安全模式页支持导出和导入备份。
+- 合并上游提交 `2435dbdf`：版本升级到 `3.3.1 (198)`。
+- 合并提交：`f60c318a`。
+
+冲突处理：
+
+- `BackupManager.kt` 出现内容冲突。
+- 先使用上游新增的数据库安全快照逻辑，在 Room 无法打开数据库时改为直接读取数据库文件快照。
+- 快照生成后继续执行 Baihub 的附件路径重写和 `baihub_export_info.json` 写入，保持导出的备份能够导入原项目。
+- 保留自定义提示词目录备份，以及现有 `baihub_backup_*.zip` 命名。
+
+兼容检查：
+
+- 保留包名 `me.baicha.baihub`、显示名 `Baihub`、仅 `arm64-v8a`。
+- 安全模式备份复用现有 Baihub 备份格式，未新增会破坏原版导入的字段。
+- 本次无数据库 schema 变更。
+
+验证与构建：
+
+- `PhoneUseToolTest` 通过。
+- `:app:assembleGithubRelease` 成功，耗时 6 分 14 秒。
+- 产物：`dist/baihub-3.3.1-arm64-v8a-同步上游20261122-f60c318a.apk`（16,531,241 字节）。
+- SHA-256：`BA6105C656485FA2EAA763FF2E422FA72EB9F37747921AB78ADF60867D865A32`。
+- 校验：包名 `me.baicha.baihub`，显示名 `Baihub`，versionCode `198`，versionName `3.3.1`，仅 `arm64-v8a`，V2 签名有效（CN=Baihub）。
+
+备注：本次任务完成后将合并提交和本记录推送到 `origin/master`。
+
 ## 2026-11-20 01:30
 
 任务：同步上游新提交，处理助手删除逻辑冲突，构建 Release arm64-v8a APK 并推送。
