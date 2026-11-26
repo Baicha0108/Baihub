@@ -12,6 +12,50 @@
 - 不向上游提交 PR（上游不接受 PR）。
 - APK 命名：`baihub-<versionName>-arm64-v8a-<本次改动摘要>-<feature-commit-id>.apk`。
 
+## 2026-11-26 16:39
+
+任务：同步上游新提交，兼容 Baihub 二开，构建 Release arm64-v8a APK 并推送。
+
+上游同步：
+
+- 合并上游提交 `f37f66b3`：降低发送图片的像素上限，并在 OOM 时提示错误。
+- 合并上游提交 `cc873543`：语音输入录音期间保持屏幕常亮。
+- 合并上游提交 `7f11a5f1`：手动压缩上下文改为在对话中后台进行。
+- 合并上游提交 `eb417de2`：通知设置新增忽略电池优化入口。
+- 合并上游提交 `22b3473d`：新增 APIMart 提供商，支持 GPT-Image 图像与 MiniMax H3 视频。
+- 合并上游提交 `e258d9de`：媒体生成默认轮询间隔由 15 秒改为 5 秒。
+- 合并上游提交 `1fb09152`：连接测试使用模型实际的提供商重写配置。
+- 合并上游提交 `b2b4eca6`：修复悬浮球变形阴影缓存无限增长导致的 OOM。
+- 合并上游提交 `3aade2e5`：长时间工具调用中途定期落库，避免崩溃后整轮记录丢失。
+- 合并上游提交 `2afc907d`：发送消息后用户消息滚到顶部，回复在下方展开。
+- 合并上游提交 `55a0631f`：Shell 工具新增可选 `description` 参数并作为步骤标题显示。
+- 合并提交：`9c4f6f68`。
+- 版本保持上游 `3.3.1 (198)`。
+
+冲突处理：
+
+- `CompressContextDialog.kt` 出现内容冲突。
+- 采用上游的后台压缩流程：确认后关闭弹窗，在对话页面显示压缩中状态并允许停止生成取消。
+- 保留 Baihub 在“追加内容”输入框中的自定义 Emoji 字体渲染。
+
+兼容检查：
+
+- 保留包名 `me.baicha.baihub`、显示名 `Baihub`、仅 `arm64-v8a`。
+- 聊天输入栏、聊天页面滚动和设置页的自动合并结果保留现有 Baihub 二开内容。
+- 本次无数据库 schema 和版本号变更。
+
+验证与构建：
+
+- `FileEncoderExifTransformTest` 通过。
+- `MediaGenerationCapabilitiesTest` 通过。
+- `ApiMartMediaGenerationProviderTest` 通过。
+- `:app:assembleGithubRelease` 成功，耗时 7 分 29 秒。
+- 产物：`dist/baihub-3.3.1-arm64-v8a-同步上游20261126-9c4f6f68.apk`（16,545,405 字节）。
+- SHA-256：`91A1489BFB2F9642C7EF1CF2D03BB99468F3D9700B5FF369EC706DB2B792C221`。
+- 校验：包名 `me.baicha.baihub`，显示名 `Baihub`，versionCode `198`，versionName `3.3.1`，仅 `arm64-v8a`，V2 签名有效（CN=Baihub）。
+
+备注：本次任务完成后将合并提交和本记录推送到 `origin/master`。
+
 ## 2026-11-22 04:17
 
 任务：同步上游新提交，兼容 Baihub 二开，构建 Release arm64-v8a APK 并推送。
