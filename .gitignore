@@ -12,3 +12,8 @@ local.properties
 .history
 .kotlin
 dist/
+
+# Local-only development documentation
+/AGENTS.md
+/BAIHUB.md
+/fork.md
