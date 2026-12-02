@@ -229,17 +229,35 @@ class SettingsStoreTest {
     }
 
     @Test
-    fun `settings are normalized as soon as they are updated`() = runBlocking {
+    fun `deleted providers stay deleted and other settings are normalized`() = runBlocking {
         val store = open().store
+        val removed = DEFAULT_PROVIDERS.first()
+        store.awaitLoaded()
 
         store.update {
-            it.copy(providers = emptyList(), favoriteModels = listOf(Uuid.random()), searchServiceSelected = 5)
+            it.copy(
+                providers = it.providers.filterNot { provider -> provider.id == removed.id },
+                favoriteModels = listOf(Uuid.random()),
+                searchServiceSelected = 5,
+            )
         }
 
         val settings = store.settingsFlow.value
-        assertEquals(DEFAULT_PROVIDERS.map { it.id }, settings.providers.map { it.id })
+        assertFalse(settings.providers.any { it.id == removed.id })
         assertEquals(emptyList<Uuid>(), settings.favoriteModels)
         assertEquals(0, settings.searchServiceSelected)
+        assertFalse(reopened().providers.any { it.id == removed.id })
+    }
+
+    @Test
+    fun `removing every provider keeps the list empty`() = runBlocking {
+        val store = open().store
+        store.awaitLoaded()
+
+        store.update { it.copy(providers = emptyList()) }
+
+        assertTrue(store.settingsFlow.value.providers.isEmpty())
+        assertTrue(reopened().providers.isEmpty())
     }
 
     @Test
