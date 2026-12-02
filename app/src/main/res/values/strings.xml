@@ -728,8 +728,6 @@
   <string name="setting_display_page_emoji_font_import_failed">Failed to import Emoji font: %1$s</string>
   <string name="setting_display_page_emoji_font_import_success">Emoji font imported</string>
   <string name="setting_display_page_emoji_font_remove">Restore system Emoji</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">Automatically scroll to the bottom when AI is generating content</string>
-  <string name="setting_display_page_enable_auto_scroll_title">Auto Scroll</string>
   <string name="setting_display_page_enable_blur_effect_desc">Enable blur effect on chat input bar</string>
   <string name="setting_display_page_enable_blur_effect_title">Enable Blur Effect</string>
   <string name="setting_display_page_enable_latex_rendering_desc">Render mathematical expressions and formulas using LaTeX syntax</string>
@@ -1991,8 +1989,10 @@
   <string name="quick_start_page_deepseek_api_desc">Your website account and the API are billed separately: create an API key and top up on the DeepSeek Platform, enter it in the built-in DeepSeek provider and add models, then set it as the default model on the General tab.</string>
   <string name="quick_start_page_deepseek_get_key">Get API Key</string>
   <string name="quick_start_page_deepseek_configure">Set up DeepSeek</string>
-  <string name="quick_start_card_title">No models available yet</string>
-  <string name="quick_start_card_desc">RikkaHub needs a model provider to chat. Follow the quick start to set up a provider and default model, or migrate your chat history from DeepSeek.</string>
   <string name="setting_page_quick_start">Quick Start</string>
   <string name="setting_page_quick_start_desc">Set up providers and models step by step, or migrate from DeepSeek</string>
+  <string name="setting_display_page_chat_scroll_mode_title">After sending</string>
+  <string name="setting_display_page_chat_scroll_mode_desc">Keep your message at the top, or scroll along with the reply</string>
+  <string name="setting_display_page_chat_scroll_mode_pin">Pin my message</string>
+  <string name="setting_display_page_chat_scroll_mode_follow">Follow reply</string>
 </resources>
