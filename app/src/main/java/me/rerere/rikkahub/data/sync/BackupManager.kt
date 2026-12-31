@@ -21,6 +21,7 @@ import kotlinx.serialization.json.put
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.datastore.migration.SettingsJsonMigrator
+import me.rerere.rikkahub.data.datastore.withoutChatGPTCredentials
 import me.rerere.rikkahub.data.db.AppDatabase
 import me.rerere.rikkahub.data.db.AppDatabaseFactory
 import me.rerere.rikkahub.data.db.SQLiteConfiguration
@@ -51,7 +52,7 @@ class BackupManager(
         val archive = File.createTempFile("backup_${timestamp}_", ".zip", context.cacheDir)
         val staging = Files.createTempDirectory(context.cacheDir.toPath(), "backup-").toFile()
         try {
-            val settings = settingsStore.awaitLoaded()
+            val settings = settingsStore.awaitLoaded().withoutChatGPTCredentials()
             val sourceFilesDir = context.filesDir
             val targetFilesDir = BackupPathRewriter.originalFilesDir(context)
             val backupSettings = mapSettingsLocalFiles(settings) { url ->
